@@ -34,6 +34,14 @@ def chip(txt):
     return f'<span class="chip {cls}">{inline(clean)}</span>'
 
 # ---------- block ----------
+def take_item(lines, i, marker):
+    """목록 항목 하나를 읽는다. 들여쓴 다음 줄은 같은 항목의 이어지는 문장이다."""
+    buf = [re.sub(marker, '', lines[i].strip())]
+    i += 1
+    while i < len(lines) and re.match(r'^\s+\S', lines[i]) and not re.match(r'^\s*([-*]|\d+\.)\s', lines[i]):
+        buf.append(lines[i].strip()); i += 1
+    return ' '.join(buf), i
+
 def render(md, idx):
     md = re.sub(r'<!--[\s\S]*?-->', '', md)
     lines = md.split('\n')
@@ -70,7 +78,8 @@ def render(md, idx):
                         cells = ' '.join(chip(x.strip()) for x in c.split(' / '))
                         tds.append(f'<td class="v">{cells}</td>')
                     else:
-                        tds.append(f'<td>{inline(c)}</td>')
+                        tds.append(f'<td class="id">{c}</td>' if ci == 0 and re.match(r'#\d+$', c)
+                                   else f'<td data-h="{html.escape(head[ci])}">{inline(c)}</td>')
                 body.append('<tr>' + ''.join(tds) + '</tr>')
             out.append(f'<div class="tw"><table><thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
             continue
@@ -99,14 +108,14 @@ def render(md, idx):
         if re.match(r'^[-*]\s+', s):
             items = []
             while i < n and re.match(r'^[-*]\s+', lines[i].strip()):
-                items.append(re.sub(r'^[-*]\s+', '', lines[i].strip())); i += 1
+                item, i = take_item(lines, i, r'^[-*]\s+'); items.append(item)
             li = ''.join(f'<li>{inline(x)}</li>' for x in items)
             out.append(f'<ul>{li}</ul>')
             continue
         if re.match(r'^\d+\.\s+', s):
             items = []
             while i < n and re.match(r'^\d+\.\s+', lines[i].strip()):
-                items.append(re.sub(r'^\d+\.\s+', '', lines[i].strip())); i += 1
+                item, i = take_item(lines, i, r'^\d+\.\s+'); items.append(item)
             li = ''.join(f'<li>{inline(x)}</li>' for x in items)
             out.append(f'<ol>{li}</ol>')
             continue
@@ -148,11 +157,17 @@ for c in chapters:
 {c['body']}
 </section>''')
 
-HTML = f'''<title>미래는 가중되어 있다 — 쉬운말 보고서</title>
+HTML = f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>미래는 가중되어 있다 — 쉬운말 보고서</title>
+<meta name="claude:search" content="운명을 확률의 기울기로, 자유를 그 기울기를 고쳐 쓰는 능력으로, 의미를 고쳐 쓰는 방향으로 보는 세계관을 쉬운말로 옮긴 13장짜리 보고서입니다. 주장마다 확신도나 틀 평가를 밝히고, 스스로 틀렸다고 인정한 기록과 아직 풀지 못한 문제 17개, 66일 실천 워크시트를 함께 담았습니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root {{
   --bg:#EDEFF1; --surface:#F8F9FA; --raise:#FFFFFF;
-  --text:#141A20; --muted:#5A6673; --faint:#8695A3;
+  --text:#141A20; --muted:#5A6673; --faint:#5F6C79;
   --line:#D3D8DD; --hair:#E3E7EA;
   --accent:#8C5F16; --accent-soft:#F0E4CE;
   --ok:#2C6A4B; --mid:#8A6A1C; --no:#8C3A32; --meta:#6B7681; --borrow:#7A5230;
@@ -163,7 +178,7 @@ HTML = f'''<title>미래는 가중되어 있다 — 쉬운말 보고서</title>
 @media (prefers-color-scheme:dark) {{
   :root {{
     --bg:#0E1216; --surface:#141A20; --raise:#19212A;
-    --text:#DFE5EB; --muted:#93A0AD; --faint:#6D7B89;
+    --text:#DFE5EB; --muted:#93A0AD; --faint:#8794A2;
     --line:#242D36; --hair:#1D242C;
     --accent:#D6A047; --accent-soft:#2A2317;
     --ok:#6BB48C; --mid:#C9A75C; --no:#D98079; --meta:#8B96A1; --borrow:#C39A6B;
@@ -171,14 +186,14 @@ HTML = f'''<title>미래는 가중되어 있다 — 쉬운말 보고서</title>
 }}
 :root[data-theme="dark"] {{
   --bg:#0E1216; --surface:#141A20; --raise:#19212A;
-  --text:#DFE5EB; --muted:#93A0AD; --faint:#6D7B89;
+  --text:#DFE5EB; --muted:#93A0AD; --faint:#8794A2;
   --line:#242D36; --hair:#1D242C;
   --accent:#D6A047; --accent-soft:#2A2317;
   --ok:#6BB48C; --mid:#C9A75C; --no:#D98079; --meta:#8B96A1; --borrow:#C39A6B;
 }}
 :root[data-theme="light"] {{
   --bg:#EDEFF1; --surface:#F8F9FA; --raise:#FFFFFF;
-  --text:#141A20; --muted:#5A6673; --faint:#8695A3;
+  --text:#141A20; --muted:#5A6673; --faint:#5F6C79;
   --line:#D3D8DD; --hair:#E3E7EA;
   --accent:#8C5F16; --accent-soft:#F0E4CE;
   --ok:#2C6A4B; --mid:#8A6A1C; --no:#8C3A32; --meta:#6B7681; --borrow:#7A5230;
@@ -264,8 +279,9 @@ th {{ text-align:left; font-family:var(--mono); font-size:10.5px; letter-spacing
   padding:11px 14px; border-bottom:1px solid var(--line); white-space:nowrap; }}
 td {{ padding:11px 14px; border-bottom:1px solid var(--hair); vertical-align:top; line-height:1.65; }}
 tbody tr:last-child td {{ border-bottom:0; }}
-td:first-child {{ font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--faint);
+td.id {{ font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--faint);
   white-space:nowrap; font-size:12.5px; }}
+td:first-child:not(.id) {{ font-weight:600; }}
 td.v {{ white-space:nowrap; }}
 .chip {{ display:inline-block; font-size:11.5px; line-height:1.6; padding:1px 8px; border-radius:99px;
   border:1px solid currentColor; margin:1px 3px 1px 0; white-space:nowrap; }}
@@ -289,8 +305,24 @@ footer code {{ font-size:12px; }}
     background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:4px; }}
   body {{ font-size:16.5px; }}
 }}
+/* 좁은 화면: 표의 한 행을 한 묶음으로 쌓아 옆으로 밀지 않아도 모든 칸이 보이게 한다 */
+@media (max-width:640px) {{
+  .tw {{ overflow-x:visible; }}
+  table {{ min-width:0; display:block; }}
+  thead {{ display:none; }}
+  tbody, tr, td {{ display:block; }}
+  tr {{ padding:12px 14px; border-bottom:1px solid var(--hair); }}
+  tbody tr:last-child {{ border-bottom:0; }}
+  td {{ padding:0; border:0; }}
+  td + td {{ margin-top:4px; }}
+  td.id {{ padding:0; }}
+  td.v {{ white-space:normal; margin-top:8px; }}
+  td[data-h]:nth-child(n+3)::before {{ content:attr(data-h) ' · '; color:var(--faint); font-size:12.5px; }}
+}}
 @media (prefers-reduced-motion:reduce) {{ * {{ transition:none !important; animation:none !important; }} }}
 </style>
+</head>
+<body>
 
 <div id="bar"></div>
 <div class="wrap">
@@ -303,9 +335,9 @@ footer code {{ font-size:12px; }}
   <div class="mnav"><select id="msel" aria-label="장 이동">{ ''.join(f'<option value="{c["id"]}">{c["label"]} · {html.escape(c["title"])[:24]}</option>' for c in chapters) }</select></div>
 
   <div class="hero">
-    <p class="eyebrow">시간 · 차원 · 운명 검증 루프 — 쉬운말 완역본</p>
+    <p class="eyebrow">시간 · 차원 · 운명 검증 루프 — 쉬운말판</p>
     <h1>미래는 열려 있지도, 닫혀 있지도 않다.<br><em>미래는 기울어져 있다.</em></h1>
-    <p class="lede">84회차의 자기 검증을 거친 세계관 보고서를, 철학을 몰라도 읽을 수 있게 옮긴 판본입니다. 내용을 빼거나 부드럽게 만들지 않았습니다 — 확신도 수치도, 스스로 틀렸다고 인정한 기록도 그대로입니다.</p>
+    <p class="lede">84회차의 자기 검증을 거친 세계관 보고서를, 철학을 몰라도 읽을 수 있게 옮긴 판본입니다. 얼마나 믿을 만한지 매긴 숫자와, 스스로 틀렸다고 인정한 기록도 함께 실었습니다.</p>
     <canvas id="curve" aria-label="한쪽으로 기울어진 확률 분포 곡선" role="img"></canvas>
     <div class="facts">
       <div class="fact"><b>84</b><span>검증 회차</span></div>
@@ -319,9 +351,9 @@ footer code {{ font-size:12px; }}
 {''.join(secs)}
 
   <footer>
-    원천: <code>index.html</code>(대시보드 보고서, 회차 84) → <code>easy-report/</code> 쉬운말 완역본 13장.
-    무손실·무변형·이해 순서 재배치 3원칙으로 옮겼으며, 원문 35개 섹션 전건이 매핑 검증을 통과했습니다.
-    신념도 수치는 측정값이 아니라 정직한 자기 평가이며, 근거가 약해질 때마다 내려간 이력이 함께 기록돼 있습니다.
+    원천: <code>index.html</code>(대시보드 보고서, 회차 84) → <code>easy-report/</code> 쉬운말판 13장.
+    원문 35개 섹션을 이해하기 쉬운 순서로 다시 배치했습니다. 회차별 기록과 연결별 재검증 메모는 요약했고, 숫자는 원문 장부와 자동으로 대조합니다.
+    숫자는 측정값이 아니라 대략적인 자기 평가입니다. 이 보고서는 치료나 진단을 대신하지 않습니다.
   </footer>
 </main>
 </div>
@@ -383,22 +415,26 @@ footer code {{ font-size:12px; }}
     const m = document.documentElement.scrollHeight - innerHeight;
     bar.style.width = (m > 0 ? scrollY / m * 100 : 0) + '%';
   }}, {{ passive:true }});
+  const sel = document.getElementById('msel');
   const links = [...document.querySelectorAll('nav.rail a')];
   const map = Object.fromEntries(links.map(a => [a.dataset.t, a]));
   const io = new IntersectionObserver(es => {{
     es.forEach(e => {{ if (e.isIntersecting) {{
       links.forEach(a => a.classList.remove('on'));
+      if (sel) sel.value = e.target.id;
       const a = map[e.target.id]; if (a) {{ a.classList.add('on');
         const r = a.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 40)
           a.scrollIntoView({{ block:'center' }}); }}
     }} }});
   }}, {{ rootMargin:'-15% 0px -75% 0px' }});
   document.querySelectorAll('section.ch').forEach(s => io.observe(s));
-  const sel = document.getElementById('msel');
   if (sel) sel.addEventListener('change', e =>
     document.getElementById(e.target.value).scrollIntoView({{ behavior:'smooth' }}));
 }})();
-</script>'''
+</script>
+</body>
+</html>
+'''
 
 open(OUT, 'w', encoding='utf-8').write(HTML)
 print('wrote', OUT, len(HTML), 'chars ·', len(chapters), 'chapters')
