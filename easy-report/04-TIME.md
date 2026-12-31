@@ -1,7 +1,7 @@
 <!--
 성격: 「미래는 가중되어 있다」 쉬운말판 — 3장 시간.
 원천: index.html #conflict(2부, 생성 대 블록 균열) + #discoveries 발견 A.
-회차 84 기준. 커버리지: easy-report/COVERAGE.md 행 #4·#5a 참조.
+회차 85 기준. 커버리지: easy-report/COVERAGE.md 행 #4·#5a 참조.
 -->
 
 # 3장 — 시간, 정해진 것과 바꿀 수 있는 것

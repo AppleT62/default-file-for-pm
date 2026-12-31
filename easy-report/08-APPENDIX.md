@@ -2,7 +2,7 @@
 성격: 「미래는 가중되어 있다」 쉬운말판 — 7장 삶의 부록.
 원천: index.html #shaman(10부)+#money(14부)+#addiction(23부)+#play(24부)+
 #trauma(26부)+#dream(27부)+#meditation(29부)+#art(30부).
-회차 84 기준. 커버리지: easy-report/COVERAGE.md 행 #12·#16·#25·#26·#28·#29·#31·#32 참조.
+회차 85 기준. 커버리지: easy-report/COVERAGE.md 행 #12·#16·#25·#26·#28·#29·#31·#32 참조.
 -->
 
 # 7장 — 삶의 부록: 여덟 개의 구체적인 영역

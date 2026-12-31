@@ -2,7 +2,7 @@
 성격: 「미래는 가중되어 있다」 쉬운말판 — 1장 나는 확률의 구름이다.
 원천: index.html #discoveries 중 발견 D·G·E(기초 개념 부분만 — 발견 A·B·C·F·H·I는
 주제에 맞춰 3·4·5·9장으로 재배치. 00-INDEX.md 갱신 예정).
-회차 84 기준. 커버리지: easy-report/COVERAGE.md 행 #5(부분) 참조.
+회차 85 기준. 커버리지: easy-report/COVERAGE.md 행 #5(부분) 참조.
 -->
 
 # 1장 — 나는 확률의 구름이다
