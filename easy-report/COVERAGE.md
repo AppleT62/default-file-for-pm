@@ -20,7 +20,7 @@
 
 ## 일부러 요약한 것
 
-- **회차 로그 84건** — 전환점만 9장에 서술. 전문: `data/worldview.json`의 `cycle_log`.
+- **회차 로그 85건** — 전환점만 9장에 서술. 전문: `data/worldview.json`의 `cycle_log`.
 - **연결 44개의 재검증 메모** — 9장 표에 한 줄씩. 전문: `index.html` 1부.
 - **논문 서지** — 본문에는 연구자와 연도만. 전문: `index.html` 31부, `SYNTHESIS.md`.
 
@@ -89,8 +89,9 @@
 | # | 항목 | 원천 | 배정 장 | 완역 위치 | 완료 |
 |---|---|---|---|---|---|
 | A1 | 실험적 예측 α–η (7건, 신념도 없음) | `worldview.json` registered_predictions | 9·10 | `10-TRIAL.md`(일곱 개 전부 표로) | ☑ |
-| A2 | 열린 문제 17건 (부록4 스키마, 회차 84 현재 — 당초 12건 추정에서 실측 17건으로 정정) | `SYNTHESIS.md` 부록4 | 10 열린 문제 | `11-OPEN.md` | ☑ |
+| A2 | 열린 문제 17건 (부록4 스키마, 회차 85 현재 — 당초 12건 추정에서 실측 17건으로 정정) | `SYNTHESIS.md` 부록4 | 10 열린 문제 | `11-OPEN.md` | ☑ |
 | A3 | "물리학의 유혹" 에피소드(회차 78) | `redteam-archive/JUDGE-ROUND-24.md` | 9 자기 재판 | `10-TRIAL.md` | ☑ |
 | A4 | 영성 배치 처리(회차 79) | `redteam-archive/JUDGE-ROUND-25.md` | 9 자기 재판 | `10-TRIAL.md` | ☑ |
 | A5 | 세계 편 확장 5배치(회차 80–84, "신념도 0") | `redteam-archive/JUDGE-ROUND-26~30.md` | 9 자기 재판 | `10-TRIAL.md` | ☑ |
+| A7 | 열린 문제 전진안 심사(회차 85) | `redteam-archive/JUDGE-ROUND-31.md` | 9·10·11 | `10-TRIAL.md`·`11-OPEN.md`·`12-PROTOCOL.md` | ☑ |
 | A6 | 방법론 7가지 + 워크시트 | `book/CHAPTER-METHOD.md` (직접 편입) | 12 방법론 | `13-METHOD.md` | ☑ |

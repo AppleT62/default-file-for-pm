@@ -1,7 +1,7 @@
 <!--
 성격: 「미래는 가중되어 있다」 쉬운말판 — 8장 감정과 의미.
 원천: index.html #emotion(20부)+#meaning(21부, 발견X "원환의 완성").
-회차 84 기준. 커버리지: easy-report/COVERAGE.md 행 #22·#23 참조.
+회차 85 기준. 커버리지: easy-report/COVERAGE.md 행 #22·#23 참조.
 -->
 
 # 8장 — 감정과 의미: 계기판과 나침반

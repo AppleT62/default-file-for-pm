@@ -1,7 +1,7 @@
 <!--
 성격: 「미래는 가중되어 있다」 쉬운말판 — 5장 운명애.
 원천: index.html #finitude(9부, 죽음과 유한성) + #discoveries 발견 C(운명애 루프).
-회차 84 기준. 커버리지: easy-report/COVERAGE.md 행 #5c·#11 참조.
+회차 85 기준. 커버리지: easy-report/COVERAGE.md 행 #5c·#11 참조.
 -->
 
 # 5장 — 운명애, 이 모든 것을 사랑하기

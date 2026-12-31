@@ -328,7 +328,7 @@ footer code {{ font-size:12px; }}
 <div class="wrap">
 <nav class="rail" aria-label="목차">
   <p class="brand">미래는 가중되어 있다</p>
-  <p class="meta">쉬운말 보고서 · 회차 84</p>
+  <p class="meta">쉬운말 보고서 · 회차 85</p>
   <ol>{nav}</ol>
 </nav>
 <main>
@@ -337,10 +337,10 @@ footer code {{ font-size:12px; }}
   <div class="hero">
     <p class="eyebrow">시간 · 차원 · 운명 검증 루프 — 쉬운말판</p>
     <h1>미래는 열려 있지도, 닫혀 있지도 않다.<br><em>미래는 기울어져 있다.</em></h1>
-    <p class="lede">84회차의 자기 검증을 거친 세계관 보고서를, 철학을 몰라도 읽을 수 있게 옮긴 판본입니다. 얼마나 믿을 만한지 매긴 숫자와, 스스로 틀렸다고 인정한 기록도 함께 실었습니다.</p>
+    <p class="lede">85회차의 자기 검증을 거친 세계관 보고서를, 철학을 몰라도 읽을 수 있게 옮긴 판본입니다. 얼마나 믿을 만한지 매긴 숫자와, 스스로 틀렸다고 인정한 기록도 함께 실었습니다.</p>
     <canvas id="curve" aria-label="한쪽으로 기울어진 확률 분포 곡선" role="img"></canvas>
     <div class="facts">
-      <div class="fact"><b>84</b><span>검증 회차</span></div>
+      <div class="fact"><b>85</b><span>검증 회차</span></div>
       <div class="fact"><b>30</b><span>외부 판정 위임</span></div>
       <div class="fact"><b>44</b><span>검토한 연결</span></div>
       <div class="fact"><b>7</b><span>시험 전 예측</span></div>
@@ -351,7 +351,7 @@ footer code {{ font-size:12px; }}
 {''.join(secs)}
 
   <footer>
-    원천: <code>index.html</code>(대시보드 보고서, 회차 84) → <code>easy-report/</code> 쉬운말판 13장.
+    원천: <code>index.html</code>(대시보드 보고서, 회차 85) → <code>easy-report/</code> 쉬운말판 13장.
     원문 35개 섹션을 이해하기 쉬운 순서로 다시 배치했습니다. 회차별 기록과 연결별 재검증 메모는 요약했고, 숫자는 원문 장부와 자동으로 대조합니다.
     숫자는 측정값이 아니라 대략적인 자기 평가입니다. 이 보고서는 치료나 진단을 대신하지 않습니다.
   </footer>

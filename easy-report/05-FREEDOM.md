@@ -1,7 +1,7 @@
 <!--
 성격: 「미래는 가중되어 있다」 쉬운말판 — 4장 자유 — 분포를 고쳐 쓰는 손.
 원천: index.html #discoveries 발견 B·F + #creativity(16부, 발견S) + #education(19부, 발견V).
-회차 84 기준. 커버리지: easy-report/COVERAGE.md 행 #5b·#5f·#18·#21 참조.
+회차 85 기준. 커버리지: easy-report/COVERAGE.md 행 #5b·#5f·#18·#21 참조.
 -->
 
 # 4장 — 자유, 분포를 고쳐 쓰는 손
